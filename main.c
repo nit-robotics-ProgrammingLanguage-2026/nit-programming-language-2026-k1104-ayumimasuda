@@ -1,31 +1,66 @@
 #include <stdio.h>
 
-void f(int *x, int *y)
+/* 2つの整数を交換する関数 */
+void swapValues(int *leftValue, int *rightValue)
 {
-    int t = *x;
-    *x = *y;
-    *y = t;
+    int temporary = *leftValue;
+    *leftValue = *rightValue;
+    *rightValue = temporary;
 }
 
 int main(void)
 {
-    int n, a[100], i, j, k;
-    if (scanf("%d", &n) != 1) return 0;
-    for (i = 0; i < n; i++) scanf("%d", &a[i]);
-    for (i = 0; i < n - 1; i++)
+    int numberCount;
+    int numbers[100];
+
+    if (scanf("%d", &numberCount) != 1)
     {
-        k = i;
-        for (j = i + 1; j < n; j++)
+        return 0;
+    }
+
+    for (int index = 0; index < numberCount; index++)
+    {
+        scanf("%d", &numbers[index]);
+    }
+
+    /* 選択ソートで昇順に並べ替える */
+    for (int sortedPosition = 0; sortedPosition < numberCount - 1; sortedPosition++)
+    {
+        int minimumPosition = sortedPosition;
+
+        /* 未整列部分から最小値を探す */
+        for (int searchPosition = sortedPosition + 1;
+             searchPosition < numberCount;
+             searchPosition++)
         {
-            if (a[j] < a[k]) k = j;
+            if (numbers[searchPosition] < numbers[minimumPosition])
+            {
+                minimumPosition = searchPosition;
+            }
         }
-        if (k != i) f(&a[i], &a[k]);
+
+        if (minimumPosition != sortedPosition)
+        {
+            swapValues(
+                &numbers[sortedPosition],
+                &numbers[minimumPosition]
+            );
+        }
     }
-    for (i = 0; i < n; i++)
+
+    for (int outputPosition = 0;
+         outputPosition < numberCount;
+         outputPosition++)
     {
-        printf("%d", a[i]);
-        if (i < n - 1) printf(" ");
+        printf("%d", numbers[outputPosition]);
+
+        if (outputPosition < numberCount - 1)
+        {
+            printf(" ");
+        }
     }
+
     printf("\n");
+
     return 0;
 }
